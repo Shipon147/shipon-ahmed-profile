@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image 2 Landing — Profit & Telegram CTA Banner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: #090d16;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pocket-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(165deg, #172033 0%, #090d16 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .top-bar {
+      background: linear-gradient(90deg, #0284c7, #ea580c);
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hero-slot {
+      padding: 18px;
+      text-align: center;
+    }
+    .preview-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      border: 2px dashed rgba(56, 189, 248, 0.6);
+      background: rgba(9, 13, 22, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(2, 132, 199, 0.22);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    p.sub { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px; }
+    .prompt-box {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      user-select: all;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    button, label.btn-upload {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .btn-copy { background: #0284c7; color: #fff; }
+    .btn-copy:hover { background: #0369a1; }
+    .btn-upload { background: #334155; color: #fff; display: inline-block; }
+    .btn-upload:hover { background: #475569; }
+    .status { font-size: 12px; color: #4ade80; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="pocket-card">
+    <div class="top-bar">
+      <span>ছবি ২ • প্রফিট ও @SHIPON15 ব্যানার</span>
+      <span>3 Active Offers</span>
+    </div>
+    <div class="hero-slot">
+      <div class="badge">POCKET LANDING • IMAGE 02</div>
+      <h1>অফার ও প্রফিট আকর্ষণ ব্যানার</h1>
+      <p class="sub">৩টি অফার ও দ্রুত রেসপন্সের বার্তা ফুটিয়ে তুলতে এই প্রম্পট দিয়ে ছবি তৈরি করুন।</p>
+
+      <div class="preview-box" id="box2">
+        <span style="font-size:32px;margin-bottom:8px;">🚀</span>
+        <strong style="font-size:14px;margin-bottom:4px;">ছবি ২-এর জায়গা (4:5 Portrait)</strong>
+        <span style="font-size:12px;color:#94a3b8;">নিচের "ছবি বসান" বোতামে চাপ দিয়ে বানানো ছবি দেখুন</span>
+      </div>
+
+      <div class="prompt-box" id="prompt2">
+High-impact promotional social graphic for digital offers and member rewards, dark slate background with vibrant sunset orange and electric blue accents, 3 sleek floating offer cards, clear profit-share visual badges, modern UI glassmorphism style, 4:5 mobile-first layout, crisp studio lighting, no messy text.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-copy" onclick="copyText('prompt2', 'st2')">প্রম্পট কপি করুন</button>
+        <label class="btn-upload" for="file2">ছবি বসান</label>
+        <input type="file" id="file2" accept="image/*" style="display:none" onchange="loadImg(event, 'box2', 'st2')" />
+      </div>
+      <div class="status" id="st2"></div>
+    </div>
+  </div>
+
+  <script>
+    function copyText(id, statusId) {
+      const text = document.getElementById(id).innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById(statusId).innerText = "ছবি ২-এর প্রম্পট কপি হয়েছে! ChatGPT-তে পেস্ট করুন।";
+      });
+    }
+    function loadImg(e, boxId, statusId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        document.getElementById(boxId).innerHTML = '<img src="' + ev.target.result + '" alt="Image 2 Preview" />';
+        document.getElementById(statusId).innerText = "ছবি ২ প্রিভিউতে বসে গেছে!";
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

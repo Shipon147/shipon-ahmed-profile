@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipon Ahmed — Complete Profile Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --accent-soft: #fff7ed;
+      --tg: #0284c7;
+      --tg-dark: #0369a1;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #ffedd5 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding-bottom: 52px;
+      position: relative;
+    }
+
+    .top-banner {
+      height: 175px;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 48%, #0f172a 100%);
+      padding: 16px;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .top-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 78% 28%, rgba(253, 224, 71, 0.35), transparent 55%);
+      pointer-events: none;
+    }
+
+    .banner-pill {
+      position: relative;
+      z-index: 1;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Auth Gate */
+    .auth-wrapper {
+      padding: 0 20px 24px;
+      margin-top: -54px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .auth-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .avatar-box {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .avatar-img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      background: #e2e8f0;
+    }
+
+    .cam-btn {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--text);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-title {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .auth-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-dark {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .btn-tg {
+      background: var(--tg);
+      color: #ffffff;
+    }
+
+    .btn-tg:hover {
+      background: var(--tg-dark);
+    }
+
+    .msg-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .msg-box.ok {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .msg-box.err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Profile Landing Page */
+    .landing-view {
+      display: none;
+    }
+
+    .profile-header {
+      padding: 0 20px 16px;
+      margin-top: -54px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-top-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .profile-main-avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      background: #e2e8f0;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .chip-btn.admin {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .profile-name-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .badge {
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .handle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .bio-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .cta-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .section {
+      padding: 16px 20px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #475569;
+    }
+
+    .offer-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .offer-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .offer-card.vip {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: #fdba74;
+    }
+
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .offer-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .offer-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .offer-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .profit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .p-box-lbl {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .p-box-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .contact-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .close-x {
+      border: none;
+      background: #f1f5f9;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .profit-detail-box {
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .step-list {
+      margin: 10px 0 16px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    .admin-kpi {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .kpi-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Banner -->
+    <div class="top-banner">
+      <div class="banner-pill">🌅 Shipon Ahmed • Official Landing</div>
+      <div class="banner-pill" id="domainPill">🌐 .com Ready</div>
+      <div class="banner-pill" id="sessionPill">Locked Gate</div>
+    </div>
+
+    <!-- AUTHENTICATION GATE: 1. Login | 2. Sign Up | 3. Forgot Password -->
+    <div class="auth-wrapper" id="authWrapper">
+      <div class="auth-card">
+        <div class="auth-avatar-row">
+          <div class="avatar-box">
+            <img src="78265.png" alt="Shipon Ahmed" class="avatar-img js-avatar" />
+            <button type="button" class="cam-btn" title="ছবি আপলোড করুন" onclick="document.getElementById('photoInput').click()">📷</button>
+          </div>
+          <div>
+            <div class="auth-title">Shipon Ahmed</div>
+            <div class="auth-sub">@shipon_ahmed • অ্যাকাউন্ট দিয়ে ভেতরে ঢুকুন</div>
+          </div>
+        </div>
+
+        <input type="file" id="photoInput" accept="image/*" style="display:none" />
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="login" onclick="switchTab('login')">১. লগইন</button>
+          <button type="button" class="tab-btn" data-tab="signup" onclick="switchTab('signup')">২. নিউ অ্যাকাউন্ট</button>
+          <button type="button" class="tab-btn" data-tab="forgot" onclick="switchTab('forgot')">৩. ফরগেট পাসওয়ার্ড</button>
+        </div>
+
+        <!-- 1. Login -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>জিমেইল (Gmail)</label>
+            <input type="email" id="loginEmail" placeholder="example@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label>পাসওয়ার্ড (Password)</label>
+            <input type="password" id="loginPass" placeholder="আপনার পাসওয়ার্ড দিন" required />
+          </div>
+          <button type="submit" class="btn btn-accent">লগইন করে প্রোফাইলে ঢুকুন</button>
+        </form>
+
+        <!-- 2. Sign Up -->
+        <form id="signupForm" style="display:none" onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label>আপনার নাম (Full Name)</label>
+            <input type="text" id="signupName" placeholder="আপনার পুরো নাম লিখুন" required />
+          </div>
+          <div class="form-group">
+            <label>জিমেইল (Gmail)</label>
+            <input type="email" id="signupEmail" placeholder="yourname@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label>পাসওয়ার্ড (Password)</label>
+            <input type="password" id="signupPass" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label>কনফার্ম পাসওয়ার্ড (Confirm Password)</label>
+            <input type="password" id="signupConfirm" placeholder="আবার একই পাসওয়ার্ড দিন" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-dark">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+        </form>
+
+        <!-- 3. Forgot Password -->
+        <form id="forgotForm" style="display:none" onsubmit="handleForgot(event)">
+          <div class="form-group">
+            <label>নিবন্ধিত জিমেইল (Registered Gmail)</label>
+            <input type="email" id="forgotEmail" placeholder="যে জিমেইল দিয়ে অ্যাকাউন্ট খুলেছেন" required />
+          </div>
+          <div class="form-group">
+            <label>নতুন পাসওয়ার্ড (New Password)</label>
+            <input type="password" id="forgotNewPass" placeholder="নতুন পাসওয়ার্ড লিখুন" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label>কনফার্ম নতুন পাসওয়ার্ড</label>
+            <input type="password" id="forgotConfirmPass" placeholder="নতুন পাসওয়ার্ড আবার লিখুন" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-accent">পাসওয়ার্ড রিসেট করুন</button>
+        </form>
+
+        <div id="authMsg" class="msg-box"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE LANDING PAGE -->
+    <div class="landing-view" id="landingView">
+      <div class="profile-header">
+        <div class="profile-top-flex">
+          <img src="78265.png" alt="Shipon Ahmed" class="profile-main-avatar js-avatar" />
+          <div class="top-actions">
+            <button type="button" class="chip-btn" onclick="document.getElementById('photoInput').click()">📷 ছবি বদলান</button>
+            <button type="button" class="chip-btn admin" id="adminBtn" style="display:none" onclick="openAdminModal()">👑 Admin</button>
+            <button type="button" class="chip-btn" onclick="logoutUser()">লগআউট</button>
+          </div>
+        </div>
+
+        <div class="profile-name-row">
+          <span>Shipon Ahmed</span>
+          <span class="badge">✔ Verified</span>
+        </div>
+        <div class="handle">@shipon_ahmed • স্বাগতম, <span id="activeUserName">Member</span></div>
+
+        <p class="bio-text">
+          Creator • Digital Explorer • Golden Hour Vibes 🌅<br />
+          এখানে মোট <strong>৩টি অফার</strong> রয়েছে। প্রতিটি অফারে কাজ করলে ওয়ার্কার এবং অ্যাডমিন কে কত প্রফিট পাবেন তার হিসাব নিচে দেওয়া আছে।
+        </p>
+
+        <div class="stats-strip">
+          <div>
+            <div class="stat-val" id="statVisitors">0</div>
+            <div class="stat-lbl">Total Visits</div>
+          </div>
+          <div>
+            <div class="stat-val" id="statUsers">0</div>
+            <div class="stat-lbl">Accounts</div>
+          </div>
+          <div>
+            <div class="stat-val" id="statClicks">0</div>
+            <div class="stat-lbl">Offer Clicks</div>
+          </div>
+        </div>
+
+        <div class="cta-pair">
+          <a href="#offersSection" class="btn btn-accent">🎁 ৩টি অফার দেখুন</a>
+          <a href="https://t.me/SHIPON15" target="_blank" rel="noopener" class="btn btn-tg" onclick="trackAction('Telegram Direct Button')">✈️ Telegram (@SHIPON15)</a>
+        </div>
+      </div>
+
+      <!-- 3 Offers Section -->
+      <div class="section" id="offersSection">
+        <div class="sec-head">
+          <span class="sec-title">Active Offers (মোট ৩টি অফার)</span>
+          <span style="font-size:12px;color:var(--muted)">ক্লিক করে বিস্তারিত দেখুন</span>
+        </div>
+        <div id="offersContainer"></div>
+      </div>
+
+      <!-- Direct Message & Telegram Contact -->
+      <div class="section" id="contactSection">
+        <div class="sec-head">
+          <span class="sec-title">Direct Contact With Shipon</span>
+        </div>
+        <div class="contact-box">
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">
+            সরাসরি টেলিগ্রামে কথা বলতে <strong>@SHIPON15</strong>-এ যান অথবা নিচে মেসেজ পাঠিয়ে রাখুন:
+          </p>
+          <form onsubmit="sendDirectMessage(event)">
+            <div class="form-group">
+              <textarea id="dmInput" rows="2" placeholder="আপনার প্রশ্ন বা মেসেজ লিখুন..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark">📩 মেসেজ পাঠান</button>
+          </form>
+          <div id="dmStatus" class="msg-box"></div>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="section">
+        <div class="sec-head">
+          <span class="sec-title">Highlight Moments</span>
+        </div>
+        <div class="gallery-grid">
+          <img src="78265.png" alt="Moment 1" />
+          <img src="https://images.unsplash.com/photo-1506744626753-eda8151a7478?auto=format&fit=crop&w=400&q=80" alt="Moment 2" />
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" alt="Moment 3" />
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=80" alt="Moment 4" />
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=400&q=80" alt="Moment 5" />
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80" alt="Moment 6" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offer Details Modal -->
+  <div class="modal-backdrop" id="offerModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalOfferTitle" style="font-size:17px;font-weight:800">Offer Details</h3>
+        <button type="button" class="close-x" onclick="closeModal('offerModal')">✕</button>
+      </div>
+      <p id="modalOfferDesc" style="font-size:13.5px;color:#475569;line-height:1.5"></p>
+
+      <div class="profit-detail-box" id="modalProfitBox"></div>
+
+      <ol class="step-list" id="modalOfferSteps"></ol>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a id="modalClaimLink" href="https://t.me/SHIPON15" target="_blank" rel="noopener" class="btn btn-accent">🚀 Claim Offer Now</a>
+        <a href="https://t.me/SHIPON15" target="_blank" rel="noopener" class="btn btn-tg">✈️ Help on Telegram (@SHIPON15)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:17px;font-weight:800">👑 Admin Control Panel</h3>
+        <button type="button" class="close-x" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div class="admin-kpi">
+        <div class="kpi-card">
+          <div class="kpi-num" id="admVisits">0</div>
+          <div class="kpi-label">মোট ভিজিট</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="admAccounts">0</div>
+          <div class="kpi-label">মোট অ্যাকাউন্ট</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="admClicks">0</div>
+          <div class="kpi-label">অফার ক্লিক</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num" id="admMsgs">0</div>
+          <div class="kpi-label">আসা মেসেজ</div>
+        </div>
+      </div>
+
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:6px">নতুন অফার যোগ করুন</h4>
+      <form onsubmit="adminAddOffer(event)" style="margin-bottom:14px">
+        <div class="form-group">
+          <input type="text" id="newOfferTitle" placeholder="অফারের শিরোনাম" required />
+        </div>
+        <div class="form-group">
+          <input type="text" id="newOfferDesc" placeholder="সংক্ষিপ্ত বিবরণ" required />
+        </div>
+        <div class="form-group">
+          <input type="url" id="newOfferUrl" placeholder="https://t.me/SHIPON15 অথবা অফার লিংক" required />
+        </div>
+        <button type="submit" class="btn btn-accent">+ অফার যুক্ত করুন</button>
+      </form>
+
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:6px">তৈরিকৃত অ্যাকাউন্টসমূহ</h4>
+      <div id="admUsersList" style="margin-bottom:12px"></div>
+
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:6px">ভিজিটরদের মেসেজ ও অ্যাক্টিভিটি</h4>
+      <div id="admLogsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_EMAIL = "mdshiponahamed147@gmail.com";
+    const ADMIN_PASS = "SASHIPON@147SA@@";
+    const TG_LINK = "https://t.me/SHIPON15";
+
+    const DEFAULT_OFFERS = [
+      {
+        id: 1,
+        tag: "OFFER #1 • VIP TASK",
+        vip: true,
+        title: "VIP App / Registration Task",
+        desc: "নির্ধারিত রেজিস্ট্রেশন বা অ্যাপ টাস্ক সম্পন্ন করলে প্রতি লিডে প্রফিট বণ্টন।",
+        totalValue: "$5.00 / লিড",
+        workerShare: "$3.00 (60%)",
+        adminShare: "$2.00 (40%)",
+        sourceNote: "অফার নেটওয়ার্ক/স্পন্সর পে-আউট থেকে প্রাপ্ত মোট লিড রেট",
+        steps: [
+          "Claim Offer Now বাটনে ক্লিক করে টাস্ক পেজে যান।",
+          "সব নিয়ম মেনে বৈধভাবে টাস্ক সম্পন্ন করুন।",
+          "প্রমাণসহ @SHIPON15-এ রিপোর্ট করলে ভেরিফিকেশনের পর শেয়ার হিসাব হয়।"
+        ],
+        url: TG_LINK
+      },
+      {
+        id: 2,
+        tag: "OFFER #2 • SURVEY / TRIAL",
+        vip: false,
+        title: "Quick Survey & Free Trial Offer",
+        desc: "দ্রুত সার্ভে বা ট্রায়াল কমপ্লিশন অফার—কম সময়ে সম্পন্ন করার সুযোগ।",
+        totalValue: "$2.50 / লিড",
+        workerShare: "$1.50 (60%)",
+        adminShare: "$1.00 (40%)",
+        sourceNote: "সফল ট্রায়াল বা সার্ভে কনফার্মেশন থেকে প্রাপ্ত রেট",
+        steps: [
+          "Claim Offer Now বাটনে ক্লিক করে অফার লিংকে প্রবেশ করুন।",
+          "সঠিক তথ্য দিয়ে ধাপগুলো শেষ করুন।",
+          "কনফার্মেশন মেসেজের স্ক্রিনশট @SHIPON15-এ পাঠান।"
+        ],
+        url: TG_LINK
+      },
+      {
+        id: 3,
+        tag: "OFFER #3 • REFERRAL & SHARE",
+        vip: false,
+        title: "Referral & Community Share Bonus",
+        desc: "নতুন সক্রিয় সদস্য যুক্ত করলে রেফারেল ও কমিউনিটি বোনাস শেয়ার।",
+        totalValue: "$1.00 / রেফার",
+        workerShare: "$0.60 (60%)",
+        adminShare: "$0.40 (40%)",
+        sourceNote: "সক্রিয় ইউজার অনবোর্ডিং ও কমিউনিটি অ্যাঙ্গেজমেন্ট থেকে",
+        steps: [
+          "টেলিগ্রাম @SHIPON15-এ যুক্ত হয়ে আপনার রেফার/শেয়ার নির্দেশনা নিন।",
+          "ভেরিফাইড জয়েনিংয়ের ভিত্তিতে হিসাব যুক্ত হবে।"
+        ],
+        url: TG_LINK
+      }
+    ];
+
+    const STORE_KEY = "shipon_landing_full_v2";
+
+    function loadState() {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {}
+      }
+      return {
+        visits: 1,
+        clicks: 0,
+        avatar: "78265.png",
+        users: [
+          {
+            name: "Shipon Ahmed (Admin)",
+            email: ADMIN_EMAIL,
+            password: ADMIN_PASS,
+            joined: new Date().toLocaleString()
+          }
+        ],
+        offers: DEFAULT_OFFERS,
+        messages: [],
+        logs: ["Site initialized with Admin account"],
+        currentUser: null
+      };
+    }
+
+    let state = loadState();
+    state.visits = (state.visits || 0) + 1;
+    state.logs.unshift(`Visit at ${new Date().toLocaleTimeString()}`);
+    saveState();
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    function applyAvatar() {
+      document.querySelectorAll(".js-avatar").forEach((img) => {
+        img.src = state.avatar || "78265.png";
+      });
+    }
+
+    document.getElementById("photoInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.avatar = ev.target.result;
+        saveState();
+        applyAvatar();
+        showAuthMsg("প্রোফাইল ছবি সফলভাবে সেভ হয়েছে!", "ok");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.getElementById("loginForm").style.display = tab === "login" ? "block" : "none";
+      document.getElementById("signupForm").style.display = tab === "signup" ? "block" : "none";
+      document.getElementById("forgotForm").style.display = tab === "forgot" ? "block" : "none";
+      hideAuthMsg();
+    }
+
+    function showAuthMsg(text, type) {
+      const box = document.getElementById("authMsg");
+      box.textContent = text;
+      box.className = `msg-box ${type}`;
+    }
+
+    function hideAuthMsg() {
+      const box = document.getElementById("authMsg");
+      box.className = "msg-box";
+      box.textContent = "";
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPass").value;
+
+      if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
+        state.currentUser = { name: "Shipon Ahmed", email: ADMIN_EMAIL, isAdmin: true };
+        state.logs.unshift(`Admin logged in (${ADMIN_EMAIL})`);
+        saveState();
+        enterLanding();
+        return;
+      }
+
+      const found = state.users.find((u) => u.email.toLowerCase() === email && u.password === pass);
+      if (!found) {
+        showAuthMsg("ভুল জিমেইল বা পাসওয়ার্ড! নতুন হলে '২. নিউ অ্যাকাউন্ট' ট্যাবে যান।", "err");
+        return;
+      }
+
+      state.currentUser = { name: found.name, email: found.email, isAdmin: false };
+      state.logs.unshift(`User logged in: ${found.email}`);
+      saveState();
+      enterLanding();
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("signupPass").value;
+      const confirm = document.getElementById("signupConfirm").value;
+
+      if (pass !== confirm) {
+        showAuthMsg("পাসওয়ার্ড এবং কনফার্ম পাসওয়ার্ড এক হতে হবে!", "err");
+        return;
+      }
+
+      if (state.users.some((u) => u.email.toLowerCase() === email)) {
+        showAuthMsg("এই জিমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে। লগইন করুন।", "err");
+        return;
+      }
+
+      state.users.push({
+        name,
+        email,
+        password: pass,
+        joined: new Date().toLocaleString()
+      });
+      state.currentUser = { name, email, isAdmin: false };
+      state.logs.unshift(`New account created: ${name} (${email})`);
+      saveState();
+      enterLanding();
+    }
+
+    function handleForgot(e) {
+      e.preventDefault();
+      const email = document.getElementById("forgotEmail").value.trim().toLowerCase();
+      const newPass = document.getElementById("forgotNewPass").value;
+      const confirmPass = document.getElementById("forgotConfirmPass").value;
+
+      if (newPass !== confirmPass) {
+        showAuthMsg("নতুন পাসওয়ার্ড দুটি মিলছে না!", "err");
+        return;
+      }
+
+      const user = state.users.find((u) => u.email.toLowerCase() === email);
+      if (!user) {
+        showAuthMsg("এই জিমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি!", "err");
+        return;
+      }
+
+      user.password = newPass;
+      state.logs.unshift(`Password reset for: ${email}`);
+      saveState();
+      showAuthMsg("পাসওয়ার্ড সফলভাবে আপডেট হয়েছে! এখন লগইন করুন।", "ok");
+      setTimeout(() => switchTab("login"), 900);
+    }
+
+    function enterLanding() {
+      document.getElementById("authWrapper").style.display = "none";
+      document.getElementById("landingView").style.display = "block";
+      document.getElementById("sessionPill").textContent = state.currentUser.isAdmin ? "👑 Admin Active" : "🔓 Unlocked";
+      document.getElementById("activeUserName").textContent = state.currentUser.name;
+      document.getElementById("adminBtn").style.display = state.currentUser.isAdmin ? "inline-block" : "none";
+      renderStats();
+      renderOffers();
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      saveState();
+      document.getElementById("landingView").style.display = "none";
+      document.getElementById("authWrapper").style.display = "block";
+      document.getElementById("sessionPill").textContent = "Locked Gate";
+      switchTab("login");
+    }
+
+    function renderStats() {
+      document.getElementById("statVisitors").textContent = state.visits;
+      document.getElementById("statUsers").textContent = state.users.length;
+      document.getElementById("statClicks").textContent = state.clicks;
+    }
+
+    function renderOffers() {
+      const container = document.getElementById("offersContainer");
+      container.innerHTML = "";
+      state.offers.forEach((offer, idx) => {
+        const card = document.createElement("div");
+        card.className = `offer-card ${offer.vip ? "vip" : ""}`;
+        card.onclick = () => openOfferModal(idx);
+        card.innerHTML = `
+          <div class="offer-top">
+            <span class="offer-tag">${offer.tag || "OFFER"}</span>
+            <span style="font-size:12px;font-weight:700;color:var(--accent)">বিস্তারিত ➔</span>
+          </div>
+          <div class="offer-title">${offer.title}</div>
+          <div class="offer-desc">${offer.desc}</div>
+          <div class="profit-grid">
+            <div>
+              <div class="p-box-lbl">মোট রেট</div>
+              <div class="p-box-val">${offer.totalValue || "$2.00"}</div>
+            </div>
+            <div>
+              <div class="p-box-lbl">কাজকারীর প্রফিট</div>
+              <div class="p-box-val" style="color:#15803d">${offer.workerShare || "60%"}</div>
+            </div>
+            <div>
+              <div class="p-box-lbl">অ্যাডমিন প্রফিট</div>
+              <div class="p-box-val" style="color:#b45309">${offer.adminShare || "40%"}</div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openOfferModal(idx) {
+      const offer = state.offers[idx];
+      if (!offer) return;
+      state.clicks += 1;
+      state.logs.unshift(`Offer clicked: ${offer.title} by ${state.currentUser?.email || "guest"}`);
+      saveState();
+      renderStats();
+
+      document.getElementById("modalOfferTitle").textContent = offer.title;
+      document.getElementById("modalOfferDesc").textContent = offer.desc;
+      document.getElementById("modalProfitBox").innerHTML = `
+        <strong>💰 প্রফিট বণ্টন হিসাব:</strong><br/>
+        • <strong>মোট অফার ভ্যালু:</strong> ${offer.totalValue || "$2.00"}<br/>
+        • <strong>কাজকারীর প্রফিট:</strong> ${offer.workerShare || "60%"}<br/>
+        • <strong>অ্যাডমিন প্রফিট:</strong> ${offer.adminShare || "40%"}<br/>
+        • <strong>আয়ের উৎস:</strong> ${offer.sourceNote || "অফার কমপ্লিশন / স্পন্সর পে-আউট"}
+      `;
+
+      const stepsEl = document.getElementById("modalOfferSteps");
+      stepsEl.innerHTML = "";
+      (offer.steps || ["লিংকে ক্লিক করে নির্দেশনা অনুসরণ করুন।"]).forEach((s) => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        stepsEl.appendChild(li);
+      });
+      document.getElementById("modalClaimLink").href = offer.url || TG_LINK;
+      document.getElementById("offerModal").classList.add("open");
+    }
+
+    function trackAction(label) {
+      state.clicks += 1;
+      state.logs.unshift(`${label} clicked by ${state.currentUser?.email || "guest"}`);
+      saveState();
+      renderStats();
+    }
+
+    function sendDirectMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("dmInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.messages.unshift({
+        from: state.currentUser?.email || "visitor",
+        text,
+        time: new Date().toLocaleString()
+      });
+      state.logs.unshift(`Message from ${state.currentUser?.email || "visitor"}`);
+      saveState();
+      input.value = "";
+
+      const status = document.getElementById("dmStatus");
+      status.textContent = "আপনার মেসেজ সেভ হয়েছে! দ্রুত যোগাযোগের জন্য @SHIPON15-এ নক করুন।";
+      status.className = "msg-box ok";
+    }
+
+    function openAdminModal() {
+      if (!state.currentUser?.isAdmin) return;
+      document.getElementById("admVisits").textContent = state.visits;
+      document.getElementById("admAccounts").textContent = state.users.length;
+      document.getElementById("admClicks").textContent = state.clicks;
+      document.getElementById("admMsgs").textContent = state.messages.length;
+
+      const usersBox = document.getElementById("admUsersList");
+      usersBox.innerHTML = state.users
+        .map((u) => `<div class="list-item"><strong>${u.name}</strong> (${u.email})<br><small style="color:var(--muted)">Joined: ${u.joined}</small></div>`)
+        .join("");
+
+      const logsBox = document.getElementById("admLogsList");
+      const msgItems = state.messages.map((m) => `<div class="list-item">📩 <strong>${m.from}:</strong> ${m.text} <br><small>${m.time}</small></div>`);
+      const logItems = state.logs.slice(0, 12).map((l) => `<div class="list-item">• ${l}</div>`);
+      logsBox.innerHTML = [...msgItems, ...logItems].join("");
+
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function adminAddOffer(e) {
+      e.preventDefault();
+      const title = document.getElementById("newOfferTitle").value.trim();
+      const desc = document.getElementById("newOfferDesc").value.trim();
+      const url = document.getElementById("newOfferUrl").value.trim();
+
+      state.offers.unshift({
+        id: Date.now(),
+        tag: "NEW OFFER",
+        vip: true,
+        title,
+        desc,
+        totalValue: "$2.00 / লিড",
+        workerShare: "$1.20 (60%)",
+        adminShare: "$0.80 (40%)",
+        sourceNote: "অ্যাডমিন নির্ধারিত নতুন অফার",
+        steps: [
+          "Claim Offer Now বাটনে ক্লিক করে নির্ধারিত পেজে যান।",
+          "প্রয়োজনীয় ধাপ সম্পন্ন করে টেলিগ্রাম @SHIPON15-এ যোগাযোগ করুন।"
+        ],
+        url
+      });
+      state.logs.unshift(`Admin added offer: ${title}`);
+      saveState();
+      renderOffers();
+      e.target.reset();
+      openAdminModal();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    applyAvatar();
+    if (state.currentUser) {
+      enterLanding();
+    }
+  </script>
+</body>
+</html>
